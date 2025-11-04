@@ -563,10 +563,10 @@ class DemoCollector:
 
         TaskName = args.task
         if args.cust_name is not None:
-            additional_str = "-" + str(args.cust_name)
+            additional_str = f"-{args.cust_name}"
         else:
             additional_str = ""
-        self.base_save_dir = f"roboverse_demo/demo_{args.sim}/{TaskName}-{additional_str}/robot-{args.robot}"
+        self.base_save_dir = f"roboverse_demo/demo_{args.sim}/{TaskName}{additional_str}/robot-{args.robot}"
 
     def create(self, demo_idx: int, data_dict: dict):
         assert demo_idx not in self.cache
@@ -728,7 +728,7 @@ def main():
     TaskName = args.task
 
     if args.cust_name is not None:
-        additional_str = "-" + str(args.cust_name)
+        additional_str = f"-{args.cust_name}"
     else:
         additional_str = ""
     demo_indexer = DemoIndexer(
