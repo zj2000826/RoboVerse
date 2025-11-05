@@ -161,6 +161,13 @@ def main():
     init_states, all_actions, all_states = get_traj(
         traj_filepath, scenario.robots[0], env.handler
     )  # XXX: only support one robot
+
+    demo_idx = 60  # 你想播放的轨迹编号（第3条，从0开始）
+    init_states = [init_states[demo_idx]]
+    all_actions = [all_actions[demo_idx]]
+    if all_states is not None:
+        all_states = [all_states[demo_idx]]
+
     toc = time.time()
     log.trace(f"Time to load data: {toc - tic:.2f}s")
 
